@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Asaf Zini — Physical Design, VLSI &amp; Systems Engineering</title>
+  <meta name="description" content="Asaf Zini — Electrical Engineering &amp; Physics B.Sc. student at Tel Aviv University. RTL-to-GDSII physical implementation on SkyWater 130nm, ASIC/SoC design, FPGA systems and AI infrastructure." />
+  <meta name="author" content="Asaf Zini" />
+  <meta name="keywords" content="Asaf Zini, Physical Design, VLSI, ASIC, SoC, RTL-to-GDSII, OpenLane, OpenROAD, Sky130, RISC-V, FPGA, SystemVerilog, Design Verification, Tel Aviv University" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#FAFAFA" />
+  <link rel="canonical" href="https://theasaf.github.io/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Asaf Zini" />
+  <meta property="og:title" content="Asaf Zini — Physical Design, VLSI &amp; Systems Engineering" />
+  <meta property="og:description" content="RTL-to-GDSII on Sky130, RISC-V SoC implementation, FPGA systems and AI infrastructure. EE &amp; Physics, Tel Aviv University." />
+  <meta property="og:url" content="https://theasaf.github.io/" />
+  <meta property="og:image" content="https://theasaf.github.io/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Asaf Zini — Physical Design, VLSI &amp; Systems Engineering" />
+  <meta name="twitter:description" content="RTL-to-GDSII on Sky130, RISC-V SoC implementation, FPGA systems and AI infrastructure." />
+  <meta name="twitter:image" content="https://theasaf.github.io/assets/og-image.png" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E3A8A'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='28' fill='%23fff'%3EAZ%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Asaf Zini",
+    "url": "https://theasaf.github.io/",
+    "email": "mailto:asafzini1@gmail.com",
+    "jobTitle": "Electrical Engineering & Physics B.Sc. Student",
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Tel Aviv University" },
+    "knowsAbout": ["Physical Design", "VLSI", "RTL-to-GDSII", "ASIC", "SoC", "FPGA", "SystemVerilog", "OpenROAD", "SkyWater 130nm"],
+    "sameAs": ["https://github.com/TheAsaf", "https://www.linkedin.com/in/asaf-zini"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Primary">
+      <a href="#top" class="brand" aria-label="Asaf Zini — home">Asaf Zini</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="btn btn-sm btn-dark" href="./assets/Asaf_Zini_Resume.pdf" download>Resume</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Available for junior Physical Design &amp; DV roles — Israel</p>
+          <h1 id="hero-title">Asaf Zini</h1>
+          <p class="headline">Electrical Engineering &amp; Physics B.Sc. Student <span class="sep" aria-hidden="true">/</span> Physical Design, VLSI &amp; Systems Engineering</p>
+          <p class="bio">Dual-degree student in Electrical Engineering and Physics at Tel Aviv University, focused on RTL-to-GDSII physical implementation, ASIC/SoC design, FPGA systems, and high-performance AI infrastructure.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="./assets/Asaf_Zini_Resume.pdf" download>
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Download Resume (PDF)
+            </a>
+            <a class="btn btn-ghost" href="#projects">View Projects</a>
+          </div>
+          <ul class="social-row" aria-label="Profiles">
+            <li><a href="https://github.com/TheAsaf" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://www.linkedin.com/in/asaf-zini" target="_blank" rel="noopener" data-config="linkedin">LinkedIn <span aria-hidden="true">↗</span></a></li>
+            <li><a href="mailto:asafzini1@gmail.com">asafzini1@gmail.com</a></li>
+          </ul>
+        </div>
+
+        <aside class="spec-sheet" aria-label="Signoff summary">
+          <div class="spec-head">
+            <span class="mono">SIGNOFF SUMMARY</span>
+            <span class="mono spec-pdk">sky130A</span>
+          </div>
+          <dl class="spec-list">
+            <div><dt>RISC-V SoC — LVS (Magic / Netgen)</dt><dd class="mono">Unique match · 17,306 devices</dd></div>
+            <div><dt>RISC-V SoC — Antenna</dt><dd class="mono">0 violations</dd></div>
+            <div><dt>RISC-V SoC — Extracted timing (25 / 10 MHz)</dt><dd class="mono">+14.76 ns setup · +0.14 ns hold</dd></div>
+            <div><dt>UART IP — Worst negative slack</dt><dd class="mono">+78.59 ns @ 10 MHz</dd></div>
+                        <div><dt>FPGA (Basys3) — Timing</dt><dd class="mono">100 MHz · 0 failing endpoints</dd></div>
+          </dl>
+          <p class="spec-foot mono">Open-source flow: OpenLane · OpenROAD · Magic · Netgen</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section-head">
+          <span class="section-idx">01</span>
+          <h2 id="about-title">About &amp; Engineering Focus</h2>
+        </header>
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p class="lede">I approach hardware from first principles — the physics of the device, the logic of the RTL, and the geometry of the layout are one continuous problem.</p>
+            <p>My dual background in Electrical Engineering and Physics lets me reason about a design from transistor behaviour all the way up to system architecture. Most of my recent work lives in the <strong>RTL-to-GDSII</strong> flow on the open-source <strong>SkyWater 130nm</strong> PDK: synthesis, floorplanning, placement, clock-tree synthesis, routing, and signoff with DRC, LVS and static timing analysis.</p>
+            <p>Alongside ASIC work, I verify designs on real hardware through <strong>FPGA</strong> prototyping with proper timing constraints and clock-domain-crossing discipline — and I build the tooling around the hardware, automating flows and data pipelines with <strong>Python</strong>, Docker and GPU clusters so that iterations are fast, reproducible and measurable.</p>
+          </div>
+          <ol class="focus-list">
+            <li class="focus-item reveal">
+              <span class="focus-num mono">i.</span>
+              <div><h3>Physical Implementation</h3><p>RTL-to-GDS on Sky130 with OpenLane / OpenROAD — floorplan, PnR, CTS, and DRC / LVS / antenna signoff.</p></div>
+            </li>
+            <li class="focus-item reveal">
+              <span class="focus-num mono">ii.</span>
+              <div><h3>Timing &amp; Verification</h3><p>STA-driven timing closure, CDC synchronizers, waveform debug with Verilator and GTKWave.</p></div>
+            </li>
+            <li class="focus-item reveal">
+              <span class="focus-num mono">iii.</span>
+              <div><h3>FPGA Systems</h3><p>Hierarchical Verilog on Xilinx Basys3 with XDC constraints and on-board hardware validation.</p></div>
+            </li>
+            <li class="focus-item reveal">
+              <span class="focus-num mono">iv.</span>
+              <div><h3>Automation &amp; AI Infrastructure</h3><p>Python, Docker microservices and remote GPU clusters bridging low-level hardware and ML workflows.</p></div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section section-alt" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <header class="section-head section-head-row">
+          <div>
+            <span class="section-idx">02</span>
+            <h2 id="projects-title">Featured Engineering Projects</h2>
+          </div>
+          <div class="filter-bar" role="toolbar" aria-label="Filter projects">
+            <button class="chip is-active" data-filter="all" aria-pressed="true">All</button>
+            <button class="chip" data-filter="asic" aria-pressed="false">ASIC</button>
+            <button class="chip" data-filter="fpga" aria-pressed="false">FPGA</button>
+            <button class="chip" data-filter="ai" aria-pressed="false">AI / Compute</button>
+          </div>
+        </header>
+
+        <div class="project-grid">
+          <!-- Project 1 -->
+          <article class="project-card reveal" data-category="asic" data-project="riscv">
+            <div class="card-top">
+              <span class="card-kind">ASIC · System-on-Chip</span>
+              <span class="card-num mono">01</span>
+            </div>
+            <h3 class="card-title">RISC-V SoC Physical Implementation (Sky130nm)</h3>
+            <p class="card-summary">Upgraded an open-source RISC-V System-on-Chip integrating a PicoRV32 RV32I core, two-initiator AHB-Lite bus, DMA controller, 1KB SRAM macro (<code>sky130_sram_1kbyte_1rw1r_32x256_8</code>), and UART through full RTL-to-GDS physical design.</p>
+            <ul class="metrics" aria-label="Key metrics">
+              <li class="metric">Sky130nm PDK</li>
+              <li class="metric">LVS: 17,306 Devices Matched</li>
+              <li class="metric">0 Antenna Violations</li>
+              <li class="metric">78/78 Coverage Bins</li>
+              <li class="metric">Full RTL-to-GDSII</li>
+            </ul>
+            <ul class="tags" aria-label="Tech stack">
+              <li>SystemVerilog</li><li>OpenLane</li><li>OpenROAD</li><li>Magic</li><li>Netgen</li><li>Verilator</li>
+            </ul>
+            <div class="card-actions">
+              <button class="link-btn" data-open="riscv">Read case study <span aria-hidden="true">→</span></button>
+              <a class="link-muted" href="https://github.com/TheAsaf/RISC-V-SoC-Sky130" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card reveal" data-category="asic" data-project="uart">
+            <div class="card-top">
+              <span class="card-kind">ASIC · Reusable IP</span>
+              <span class="card-num mono">02</span>
+            </div>
+            <h3 class="card-title">Register-Mapped UART Controller IP (ASIC Flow)</h3>
+            <p class="card-summary">Designed a configurable register-mapped UART Controller IP featuring an 8-byte TX-FIFO and 2-flip-flop clock-domain crossing synchronizers, taken from RTL to signoff GDSII.</p>
+            <ul class="metrics" aria-label="Key metrics">
+              <li class="metric">10 MHz Signoff Clock</li>
+              <li class="metric">WNS +78.59 ns</li>
+              <li class="metric">0 Setup/Hold Violations</li>
+              <li class="metric">Sky130nm</li>
+            </ul>
+            <ul class="tags" aria-label="Tech stack">
+              <li>Verilog</li><li>OpenLane</li><li>OpenROAD</li><li>KLayout</li><li>GTKWave</li>
+            </ul>
+            <div class="card-actions">
+              <button class="link-btn" data-open="uart">Read case study <span aria-hidden="true">→</span></button>
+              <a class="link-muted" href="https://github.com/TheAsaf" target="_blank" rel="noopener" data-config="uart-repo">GitHub ↗</a>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card reveal" data-category="ai" data-project="radiomics">
+            <div class="card-top">
+              <span class="card-kind">AI · Compute Infrastructure</span>
+              <span class="card-num mono">03</span>
+            </div>
+            <h3 class="card-title">Multi-Cohort MRI/PET/CT Tumor Segmentation &amp; Radiomics Pipeline</h3>
+            <p class="card-summary">Engineered an end-to-end medical image processing and radiomics microservice pipeline integrating TotalSegmentator, MedSAM, nnU-Net, VISTA-3D, PyRadiomics, and ComBat harmonization across 6 clinical datasets (LIDC-IDRI, AutoPET, KiTS23, etc.).</p>
+            <ul class="metrics" aria-label="Key metrics">
+              <li class="metric">6 Clinical Cohorts</li>
+              <li class="metric">Docker Microservices</li>
+              <li class="metric">GPU Cluster Orchestration</li>
+            </ul>
+            <ul class="tags" aria-label="Tech stack">
+              <li>Python</li><li>PyTorch</li><li>nnU-Net</li><li>PyRadiomics</li><li>Docker</li><li>Linux</li>
+            </ul>
+            <div class="card-actions">
+              <button class="link-btn" data-open="radiomics">Read case study <span aria-hidden="true">→</span></button>
+              <a class="link-muted" href="mailto:asafzini1@gmail.com?subject=Radiomics%20pipeline%20%E2%80%94%20code%20request">Code on request ✉</a>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="project-card reveal" data-category="fpga" data-project="fpga">
+            <div class="card-top">
+              <span class="card-kind">FPGA · RTL Design</span>
+              <span class="card-num mono">04</span>
+            </div>
+            <h3 class="card-title">FPGA PS/2 Interface &amp; Hierarchical Digital Stopwatch</h3>
+            <p class="card-summary">Implemented a three-module PS/2 keyboard serial interface with CDC synchronization and a hierarchical 100 MHz digital stopwatch deployed on a Xilinx Basys3 FPGA board.</p>
+            <ul class="metrics" aria-label="Key metrics">
+              <li class="metric">100 MHz FPGA Closure</li>
+              <li class="metric">0 Failing Endpoints</li>
+              <li class="metric">Hardware Verified</li>
+            </ul>
+            <ul class="tags" aria-label="Tech stack">
+              <li>Verilog</li><li>Xilinx Vivado</li><li>Basys3 FPGA</li><li>Timing Constraints (XDC)</li>
+            </ul>
+            <div class="card-actions">
+              <button class="link-btn" data-open="fpga">Read case study <span aria-hidden="true">→</span></button>
+              <a class="link-muted" href="https://github.com/TheAsaf/fpga-digital-design" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <header class="section-head">
+          <span class="section-idx">03</span>
+          <h2 id="experience-title">Technical Experience</h2>
+        </header>
+        <ol class="experience-list">
+          <li class="exp-item reveal">
+            <div class="exp-meta">
+              <span class="exp-org">MGAR Group</span>
+              <span class="exp-type mono">Industry</span>
+            </div>
+            <div class="exp-body">
+              <h3>Hardware Operations Engineer</h3>
+              <p>Managed servers, routers, switches, VLANs, and LAN/WAN infrastructure for 50+ users, achieving <strong>95% system availability</strong> through preventive maintenance and systematic fault documentation.</p>
+              <ul class="tags"><li>Servers</li><li>Networking</li><li>VLANs</li><li>LAN/WAN</li></ul>
+            </div>
+          </li>
+          <li class="exp-item reveal">
+            <div class="exp-meta">
+              <span class="exp-org">Israeli Air Force (IAF)</span>
+              <span class="exp-type mono">Military Service</span>
+            </div>
+            <div class="exp-body">
+              <h3>Air Defense Intelligence Communication Specialist</h3>
+              <p>Maintained distributed multi-site communication networks, performed hands-on debugging and signal integrity verification on embedded FPGA systems, and optimized routing/QoS configurations to <strong>reduce data latency by 80%</strong>.</p>
+              <ul class="tags"><li>Embedded FPGA</li><li>Signal Integrity</li><li>Routing / QoS</li><li>Multi-site Networks</li></ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section section-alt" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="section-head">
+          <span class="section-idx">04</span>
+          <h2 id="skills-title">Technical Skills Matrix</h2>
+        </header>
+        <div class="skills-table" role="table" aria-label="Technical skills">
+          <div class="skill-row reveal" role="row">
+            <h3 role="rowheader">HDL &amp; Verification</h3>
+            <ul class="skill-list" role="cell">
+              <li>SystemVerilog</li><li>Verilog</li><li>Verilator</li><li>GTKWave</li><li>CDC Synchronization</li><li>SVA</li>
+            </ul>
+          </div>
+          <div class="skill-row reveal" role="row">
+            <h3 role="rowheader">Physical Design &amp; EDA</h3>
+            <ul class="skill-list" role="cell">
+              <li>OpenLane</li><li>OpenROAD</li><li>SkyWater 130nm</li><li>Magic</li><li>Netgen</li><li>KLayout</li><li>Xilinx Vivado</li><li>STA / Timing Closure</li>
+            </ul>
+          </div>
+          <div class="skill-row reveal" role="row">
+            <h3 role="rowheader">Software, Compute &amp; AI</h3>
+            <ul class="skill-list" role="cell">
+              <li>Python</li><li>C/C++</li><li>Bash</li><li>Linux</li><li>Git</li><li>Docker</li><li>PyTorch</li><li>Remote GPU Clusters</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-inner reveal">
+        <span class="section-idx">05</span>
+        <h2 id="contact-title">Let's talk silicon.</h2>
+        <p>I'm looking for a junior position in Physical Design, Design Verification, or Chip Design in Israel. Email is the fastest way to reach me.</p>
+        <div class="cta-row cta-center">
+          <a class="btn btn-primary" href="mailto:asafzini1@gmail.com">asafzini1@gmail.com</a>
+          <button class="btn btn-ghost copy-email" data-email="asafzini1@gmail.com" type="button">Copy email</button>
+          <a class="btn btn-ghost" href="./assets/Asaf_Zini_Resume.pdf" download>Resume (PDF)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Asaf Zini</p>
+      <p class="footer-links">
+        <a href="https://github.com/TheAsaf" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/asaf-zini" target="_blank" rel="noopener" data-config="linkedin">LinkedIn</a>
+        <a href="#top">Back to top ↑</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- ============ CASE STUDY MODAL ============ -->
+  <dialog class="modal" id="case-modal" aria-labelledby="modal-title">
+    <div class="modal-shell">
+      <header class="modal-head">
+        <div>
+          <span class="modal-kind" id="modal-kind"></span>
+          <h2 id="modal-title"></h2>
+        </div>
+        <button class="modal-close" type="button" aria-label="Close case study">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </dialog>
+
+  <!-- ============ CASE STUDY CONTENT (templates) ============ -->
+  <template id="tpl-riscv">
+    <dl class="kpi-strip">
+      <div><dt>Process</dt><dd>Sky130nm</dd></div>
+      <div><dt>LVS (Netgen)</dt><dd>17,306 devices</dd></div>
+      <div><dt>Antenna</dt><dd>0 violations</dd></div>
+      <div><dt>Setup / hold</dt><dd>+14.76 / +0.14 ns</dd></div>
+    </dl>
+    <div class="cs-section">
+      <h3>Overview</h3>
+      <p>Starting from an open-source PicoRV32 (RV32I) System-on-Chip, I extended the design with a two-initiator AHB-Lite fabric, a DMA engine, an on-chip SRAM hard macro and an independently clocked UART, then took the complete SoC through the open-source RTL-to-GDSII flow on the SkyWater 130nm PDK. Netgen reports a unique <code>soc_top</code> LVS match across 17,306 devices and 17,208 nets, with zero antenna violations and positive extracted setup and hold slack.</p>
+    </div>
+    <div class="cs-section">
+      <h3>Architecture</h3>
+      <div class="arch-diagram" role="img" aria-label="Block diagram: RISC-V core and DMA controller as masters on an AHB-Lite bus, with SRAM macro and UART as slaves">
+        <div class="arch-row">
+          <div class="blk blk-primary"><em>Initiator</em>PicoRV32 Core<small>RV32I · IRQ 3 UART, IRQ 4 DMA</small></div>
+          <div class="blk blk-primary"><em>Initiator</em>DMA Engine<small>byte / word transfers</small></div>
+        </div>
+        <div class="arch-bus mono">AHB-Lite Fabric · per-target round robin</div>
+        <div class="arch-row">
+          <div class="blk"><em>Hard macro</em>1KB SRAM<small>sky130_sram_1kbyte_1rw1r_32x256_8</small></div>
+          <div class="blk"><em>Boot</em>8 KiB ROM</div>
+          <div class="blk"><em>Bridge</em>AHB-Lite → APB<small>UART · DMA registers</small></div>
+        </div>
+        <div class="arch-row">
+          <div class="blk blk-accent"><em>Separate clock domain</em>UART<small>CDC-synchronized FIFOs</small></div>
+        </div>
+      </div>
+      <ul class="cs-list">
+        <li><strong>Compute:</strong> PicoRV32 RV32I core that boots firmware from an on-chip 8 KiB ROM.</li>
+        <li><strong>Interconnect:</strong> two-initiator AHB-Lite fabric (CPU + DMA) with per-target round-robin arbitration, plus an AHB-Lite to APB bridge for peripheral registers.</li>
+        <li><strong>Data movement:</strong> DMA engine for SRAM-to-SRAM word copies and UART RX/TX byte streams. It waits on UART FIFO handshakes without holding the bus and saves <strong>4,788 CPU cycles</strong> on a contended 256-byte SRAM copy.</li>
+        <li><strong>Memory:</strong> 1KB SRAM integrated as a pre-characterised hard macro (<code>sky130_sram_1kbyte_1rw1r_32x256_8</code> — 32-bit × 256 words, 1RW + 1R ports).</li>
+        <li><strong>I/O:</strong> independently clocked UART, with a UART-only reset that aborts peripheral DMA and keeps the committed-byte count.</li>
+      </ul>
+    </div>
+    <div class="cs-section">
+      <h3>Implementation Flow</h3>
+      <ol class="flow">
+        <li>RTL &amp; lint</li><li>Simulation (Verilator)</li><li>Synthesis</li><li>Floorplan &amp; macro placement</li><li>Placement</li><li>CTS</li><li>Routing</li><li>STA</li><li>DRC / LVS / Antenna (Magic, Netgen)</li><li>GDSII</li>
+      </ol>
+    </div>
+    <div class="cs-section">
+      <h3>Signoff Results</h3>
+      <table class="data-table">
+        <thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><td>LVS (Magic / Netgen), <code>soc_top</code></td><td class="mono">Unique match · 17,306 devices · 17,208 nets</td></tr>
+          <tr><td>Antenna</td><td class="mono">0 violations</td></tr>
+          <tr><td>Extracted timing, 25 / 10 MHz, TT</td><td class="mono">+14.7606 ns setup · +0.1398 ns hold</td></tr>
+          <tr><td>Detailed-router markers</td><td class="mono">5,261 → 0</td></tr>
+          <tr><td>Functional coverage</td><td class="mono">78 / 78 bins · 64 seeds</td></tr>
+          <tr><td>DRC (top-level assembly)</td><td class="mono">0 assembly-only markers</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Open item: the GDS DRC deck reports 79,522 markers. Every one of them is reproduced inside the standalone foundry SRAM macro, and none comes from top-level assembly. Resolving the SRAM DRC is the remaining gate before the PPA sweep and the <code>v2.0.0</code> release.</p>
+    </div>
+    <div class="cs-section">
+      <h3>Engineering Highlights</h3>
+      <ul class="cs-list">
+        <li>Hard-macro integration: placing the SRAM block in the floorplan and routing power and signals to it.</li>
+        <li>Routing closure: reduced detailed-router markers on the physical baseline from 5,261 to 0.</li>
+        <li>Verification depth: CDC and both post-route gate-level simulation modes pass on the pinned closure build.</li>
+        <li>Fully open-source toolchain: OpenLane / OpenROAD for implementation, Magic and Netgen for signoff, Verilator for simulation.</li>
+      </ul>
+    </div>
+    <div class="cs-section">
+      <h3>Gallery</h3>
+      <div class="gallery">
+        <figure><img src="./assets/images/riscv-soc-gds.png" alt="Final GDSII layout of the RISC-V SoC in KLayout" loading="lazy" /><figcaption>Fig. 1 — Final GDSII layout</figcaption></figure>
+        <figure><img src="./assets/images/riscv-soc-block-diagram.png" alt="RISC-V SoC block diagram" loading="lazy" /><figcaption>Fig. 2 — SoC block diagram</figcaption></figure>
+        <figure><img src="./assets/images/riscv-soc-waveform.png" alt="Simulation waveform of the RISC-V SoC" loading="lazy" /><figcaption>Fig. 3 — Simulation waveform</figcaption></figure>
+      </div>
+    </div>
+    <div class="cs-section cs-stack">
+      <h3>Tech Stack</h3>
+      <ul class="tags"><li>SystemVerilog</li><li>OpenLane</li><li>OpenROAD</li><li>Magic</li><li>Netgen</li><li>Verilator</li></ul>
+      <a class="btn btn-sm btn-primary" href="https://github.com/TheAsaf/RISC-V-SoC-Sky130" target="_blank" rel="noopener">View RISC-V-SoC-Sky130 on GitHub ↗</a>
+    </div>
+  </template>
+
+  <template id="tpl-uart">
+    <dl class="kpi-strip">
+      <div><dt>Signoff clock</dt><dd>10 MHz (100 ns)</dd></div>
+      <div><dt>Worst negative slack</dt><dd>+78.59 ns</dd></div>
+      <div><dt>Violations</dt><dd>0 setup · 0 hold</dd></div>
+      <div><dt>Process</dt><dd>Sky130nm</dd></div>
+    </dl>
+    <div class="cs-section">
+      <h3>Overview</h3>
+      <p>A configurable, register-mapped UART Controller IP designed for reuse as an SoC peripheral and implemented end-to-end on SkyWater 130nm — from RTL through placement, routing and timing signoff to a final GDSII.</p>
+    </div>
+    <div class="cs-section">
+      <h3>Architecture</h3>
+      <div class="arch-diagram" role="img" aria-label="Block diagram: register interface feeding an 8-byte TX FIFO and transmitter; receiver input passes through a two flip-flop synchronizer">
+        <div class="arch-row">
+          <div class="blk blk-primary"><em>Bus side</em>Register Interface<small>control · status · data</small></div>
+        </div>
+        <div class="arch-row">
+          <div class="blk"><em>Buffer</em>TX FIFO<small>8 bytes</small></div>
+          <div class="blk"><em>Serializer</em>TX Shifter<small>→ txd</small></div>
+        </div>
+        <div class="arch-row">
+          <div class="blk blk-accent"><em>CDC</em>2-FF Synchronizer<small>rxd → clk domain</small></div>
+          <div class="blk"><em>Deserializer</em>RX Shifter<small>→ data register</small></div>
+        </div>
+      </div>
+      <ul class="cs-list">
+        <li><strong>Register map:</strong> software-visible registers for configuration, status and data.</li>
+        <li><strong>TX path:</strong> 8-byte FIFO decouples the bus from the serial line rate.</li>
+        <li><strong>CDC:</strong> asynchronous inputs pass through 2-flip-flop synchronizers to suppress metastability.</li>
+      </ul>
+    </div>
+    <div class="cs-section">
+      <h3>Implementation Flow</h3>
+      <ol class="flow">
+        <li>RTL</li><li>Simulation &amp; waveforms (GTKWave)</li><li>Synthesis</li><li>Floorplan</li><li>Placement</li><li>CTS</li><li>Routing</li><li>STA signoff</li><li>Layout review (KLayout)</li><li>GDSII</li>
+      </ol>
+    </div>
+    <div class="cs-section">
+      <h3>Timing Results</h3>
+      <table class="data-table">
+        <thead><tr><th scope="col">Parameter</th><th scope="col">Value</th></tr></thead>
+        <tbody>
+          <tr><td>Clock period / frequency</td><td class="mono">100 ns / 10 MHz</td></tr>
+          <tr><td>Worst negative slack (setup)</td><td class="mono">+78.59 ns</td></tr>
+          <tr><td>Setup violations</td><td class="mono">0</td></tr>
+          <tr><td>Hold violations</td><td class="mono">0</td></tr>
+          <tr><td>Standard cells</td><td class="mono">145</td></tr>
+          <tr><td>DRC / LVS</td><td class="mono">0 / 0 violations</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Timing closed at the 10 MHz signoff target with 78.59 ns of positive setup slack on a 100 ns period — the critical path uses roughly 21 ns, leaving substantial headroom for a faster clock.</p>
+    </div>
+    <div class="cs-section">
+      <h3>Gallery</h3>
+      <div class="gallery">
+        <figure><img src="./assets/images/uart-gds.png" alt="UART Controller GDSII layout in KLayout" loading="lazy" /><figcaption>Fig. 1 — GDSII layout (KLayout)</figcaption></figure>
+        <figure><img src="./assets/images/uart-waveform.png" alt="UART transmit waveform in GTKWave" loading="lazy" /><figcaption>Fig. 2 — TX waveform (GTKWave)</figcaption></figure>
+        <figure><img src="./assets/images/uart-timing-report.png" alt="Static timing analysis summary for the UART controller" loading="lazy" /><figcaption>Fig. 3 — STA summary</figcaption></figure>
+      </div>
+    </div>
+    <div class="cs-section cs-stack">
+      <h3>Tech Stack</h3>
+      <ul class="tags"><li>Verilog</li><li>OpenLane</li><li>OpenROAD</li><li>KLayout</li><li>GTKWave</li></ul>
+      <a class="btn btn-sm btn-primary" href="https://github.com/TheAsaf" target="_blank" rel="noopener" data-config="uart-repo">View on GitHub ↗</a>
+    </div>
+  </template>
+
+  <template id="tpl-radiomics">
+    <dl class="kpi-strip">
+      <div><dt>Datasets</dt><dd>6 clinical cohorts</dd></div>
+      <div><dt>Modalities</dt><dd>MRI · PET · CT</dd></div>
+      <div><dt>Deployment</dt><dd>Docker microservices</dd></div>
+      <div><dt>Compute</dt><dd>Remote GPU cluster</dd></div>
+    </dl>
+    <div class="cs-section">
+      <h3>Overview</h3>
+      <p>An end-to-end medical imaging pipeline that takes raw MRI, PET and CT volumes from multiple clinical cohorts, segments organs and tumours with several deep-learning models, extracts quantitative radiomic features, and harmonises them across scanners and sites — packaged as containerised microservices running on a remote GPU cluster.</p>
+    </div>
+    <div class="cs-section">
+      <h3>Pipeline Architecture</h3>
+      <ol class="pipeline">
+        <li><span class="mono">01</span><strong>Ingest</strong><small>6 cohorts — LIDC-IDRI, AutoPET, KiTS23, …</small></li>
+        <li><span class="mono">02</span><strong>Segment</strong><small>TotalSegmentator · MedSAM · nnU-Net · VISTA-3D</small></li>
+        <li><span class="mono">03</span><strong>Extract</strong><small>PyRadiomics feature extraction</small></li>
+        <li><span class="mono">04</span><strong>Harmonise</strong><small>ComBat batch-effect correction</small></li>
+      </ol>
+      <ul class="cs-list">
+        <li><strong>Microservices:</strong> each model and stage runs in its own Docker container, isolating conflicting dependencies.</li>
+        <li><strong>Orchestration:</strong> jobs scheduled across remote GPU nodes on Linux.</li>
+        <li><strong>Harmonisation:</strong> ComBat removes site and scanner effects so features are comparable across cohorts.</li>
+      </ul>
+    </div>
+    <div class="cs-section">
+      <h3>Gallery</h3>
+      <div class="gallery">
+        <figure><img src="./assets/images/radiomics-pipeline.png" alt="Radiomics pipeline architecture diagram" loading="lazy" /><figcaption>Fig. 1 — Pipeline architecture</figcaption></figure>
+        <figure><img src="./assets/images/radiomics-segmentation.png" alt="Segmentation overlay on a CT slice" loading="lazy" /><figcaption>Fig. 2 — Segmentation overlay</figcaption></figure>
+      </div>
+    </div>
+    <div class="cs-section cs-stack">
+      <h3>Tech Stack</h3>
+      <ul class="tags"><li>Python</li><li>PyTorch</li><li>nnU-Net</li><li>PyRadiomics</li><li>Docker</li><li>Linux</li></ul>
+      <a class="btn btn-sm btn-primary" href="mailto:asafzini1@gmail.com?subject=Radiomics%20pipeline%20%E2%80%94%20code%20request">Research code — request access ✉</a>
+    </div>
+  </template>
+
+  <template id="tpl-fpga">
+    <dl class="kpi-strip">
+      <div><dt>Target</dt><dd>Xilinx Basys3</dd></div>
+      <div><dt>System clock</dt><dd>100 MHz</dd></div>
+      <div><dt>Timing</dt><dd>0 failing endpoints</dd></div>
+      <div><dt>Validation</dt><dd>On hardware</dd></div>
+    </dl>
+    <div class="cs-section">
+      <h3>Overview</h3>
+      <p>Two hierarchical FPGA designs on a Xilinx Basys3 board: a PS/2 keyboard serial interface built from three modules with clock-domain-crossing synchronisation, and a digital stopwatch clocked at 100 MHz. Both were constrained with XDC, closed timing in Vivado, and verified on hardware.</p>
+    </div>
+    <div class="cs-section">
+      <h3>Architecture</h3>
+      <div class="arch-diagram" role="img" aria-label="Block diagram: PS/2 clock and data are synchronized, then decoded into scan codes; a stopwatch datapath drives the seven-segment display">
+        <div class="arch-row">
+          <div class="blk blk-accent"><em>CDC</em>Synchronizer<small>PS/2 clk &amp; data</small></div>
+          <div class="blk"><em>Decode</em>Serial Receiver<small>frame decode</small></div>
+          <div class="blk blk-primary"><em>Output</em>Scan Code<small>to user logic</small></div>
+        </div>
+        <div class="arch-bus mono">100 MHz system clock</div>
+        <div class="arch-row">
+          <div class="blk blk-primary"><em>Control</em>FSM<small>start · stop · reset</small></div>
+          <div class="blk"><em>Datapath</em>Counter Chain<small>hierarchical</small></div>
+          <div class="blk"><em>Display</em>7-Segment Driver<small>Basys3</small></div>
+        </div>
+      </div>
+      <ul class="cs-list">
+        <li><strong>PS/2 interface:</strong> three modules; the externally clocked PS/2 signals are synchronised into the 100 MHz domain before decoding.</li>
+        <li><strong>Stopwatch:</strong> hierarchical design with a 100 MHz system clock.</li>
+        <li><strong>Constraints:</strong> clocks and pins defined in XDC; timing closed with zero failing endpoints.</li>
+      </ul>
+    </div>
+    <div class="cs-section">
+      <h3>Gallery</h3>
+      <div class="gallery">
+        <figure><img src="./assets/images/fpga-timing-summary.png" alt="Vivado timing summary showing zero failing endpoints" loading="lazy" /><figcaption>Fig. 1 — Vivado timing summary</figcaption></figure>
+        <figure><img src="./assets/images/fpga-schematic.png" alt="Elaborated schematic of the FPGA design in Vivado" loading="lazy" /><figcaption>Fig. 2 — Elaborated schematic</figcaption></figure>
+        <figure><img src="./assets/images/fpga-basys3.jpg" alt="Design running on the Basys3 board" loading="lazy" /><figcaption>Fig. 3 — Running on Basys3</figcaption></figure>
+      </div>
+    </div>
+    <div class="cs-section cs-stack">
+      <h3>Tech Stack</h3>
+      <ul class="tags"><li>Verilog</li><li>Xilinx Vivado</li><li>Basys3 FPGA</li><li>Timing Constraints (XDC)</li></ul>
+      <a class="btn btn-sm btn-primary" href="https://github.com/TheAsaf/fpga-digital-design" target="_blank" rel="noopener">View fpga-digital-design on GitHub ↗</a>
+    </div>
+  </template>
+
+  <noscript>
+    <style>.reveal{opacity:1!important;transform:none!important}</style>
+  </noscript>
+  <script src="script.js" defer></script>
+</body>
+</html>
