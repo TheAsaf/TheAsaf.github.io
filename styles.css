@@ -408,10 +408,10 @@ code {
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.1rem; }
 .gallery figure { margin: 0; }
 .gallery img, .img-fallback {
-  width: 100%; aspect-ratio: 16 / 10; object-fit: cover;
+  width: 100%; aspect-ratio: 16 / 10; object-fit: contain;
   border-radius: 6px; border: 1px solid var(--hairline); background: var(--paper);
 }
-.gallery img { cursor: zoom-in; transition: border-color 0.2s, box-shadow 0.2s; }
+.gallery img { background: var(--white); padding: 4px; cursor: zoom-in; transition: border-color 0.2s, box-shadow 0.2s; }
 .gallery img:hover { border-color: var(--hairline-strong); box-shadow: var(--shadow-md); }
 .img-fallback {
   display: grid; place-items: center; text-align: center; padding: 1rem;

@@ -22,7 +22,7 @@ TheAsaf.github.io/
 └── assets/
     ├── Asaf_Zini_Resume.pdf    # ← ADD THIS (resume download button)
     ├── og-image.png            # Link-preview image (1200×630), included
-    └── images/                 # ← ADD project screenshots here
+    └── images/                 # Real project screenshots (see section 2)
 ```
 
 ## 1. Add your resume
@@ -35,29 +35,26 @@ assets/Asaf_Zini_Resume.pdf
 
 The file name is case-sensitive on GitHub Pages and must match exactly.
 
-## 2. Add project screenshots
+## 2. Project screenshots
 
-Put these files in `assets/images/`. Any image that's missing shows a neat
-"image coming soon" placeholder, so you can add them one at a time.
+These real images live in `assets/images/` and are referenced from the case-study `<template>` blocks in `index.html`. If an image is missing, the site shows a neat placeholder in its place.
 
-| Project | File name | Suggested content |
+| Project | File | Source |
 |---|---|---|
-| RISC-V SoC | `riscv-soc-gds.png` | Final GDSII in KLayout |
-| | `riscv-soc-block-diagram.png` | SoC block diagram |
-| | `riscv-soc-waveform.png` | Verilator / GTKWave waveform |
-| UART IP | `uart-gds.png` | GDSII layout in KLayout |
-| | `uart-waveform.png` | TX waveform in GTKWave |
-| | `uart-timing-report.png` | STA summary at 10 MHz (WNS +78.59 ns, 0 setup and 0 hold violations) |
-| Radiomics | `radiomics-pipeline.png` | Pipeline architecture diagram |
-| | `radiomics-segmentation.png` | Segmentation overlay on a CT slice |
-| FPGA | `fpga-timing-summary.png` | Vivado timing summary (0 failing endpoints) |
-| | `fpga-schematic.png` | Vivado elaborated schematic |
-| | `fpga-basys3.jpg` | Photo of the design running on the board |
+| RISC-V SoC | `riscv-soc-layout.png` | Routed top-level layout, pinned antenna-clean build (RISC-V-SoC-Sky130 repo) |
+| | `riscv-soc-dma-waveform.png` | CPU/DMA overlap trace (repo) |
+| | `riscv-soc-floorplan.png` | SRAM placement iteration (repo) |
+| UART IP | `uart-tx-gds-klayout.png` | KLayout screenshot of `uart_tx.gds` |
+| | `uart-tx-waveform.png` | Testbench VCD in a waveform viewer |
+| | `uart-tx-tests-passed.png` | Self-checking testbench output |
+| Radiomics | `radiomics-pet-ct-fusion.jpg` | PET overlaid on CT (Lung-PET-CT-Dx) |
+| | `radiomics-lung-mask-montage.jpg` | Lung segmentation montage |
+| | `radiomics-tumor-roi.jpg` | Tumour bounding-box ROI |
+| FPGA | `fpga-basys3-stopwatch.jpg` | Stopwatch running on the Basys3 board |
+| | `fpga-stopwatch-timing-summary.png` | Vivado timing summary (fpga-digital-design, lab 4) |
+| | `fpga-ps2-waveform.png` | PS/2 interface simulation (lab 5) |
 
-Tips: use a 16:10 aspect ratio, about 1600 px wide. Export layouts on a white or light
-background to match the site and compress PNGs (e.g. with [squoosh.app](https://squoosh.app)) so each stays under about 400 KB.
-
-To change a file name or caption, edit the matching `<template id="tpl-…">` block near the bottom of `index.html`.
+To swap an image, keep the file name or edit the matching `<figure>` in `index.html`.
 
 ## 3. Publish
 

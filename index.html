@@ -431,9 +431,9 @@
     <div class="cs-section">
       <h3>Gallery</h3>
       <div class="gallery">
-        <figure><img src="./assets/images/riscv-soc-gds.png" alt="Final GDSII layout of the RISC-V SoC in KLayout" loading="lazy" /><figcaption>Fig. 1 — Final GDSII layout</figcaption></figure>
-        <figure><img src="./assets/images/riscv-soc-block-diagram.png" alt="RISC-V SoC block diagram" loading="lazy" /><figcaption>Fig. 2 — SoC block diagram</figcaption></figure>
-        <figure><img src="./assets/images/riscv-soc-waveform.png" alt="Simulation waveform of the RISC-V SoC" loading="lazy" /><figcaption>Fig. 3 — Simulation waveform</figcaption></figure>
+        <figure><img src="./assets/images/riscv-soc-layout.png" alt="Top-level routed layout of the Sky130 RISC-V SoC showing upper metal routing around the 1KB SRAM macro" loading="lazy" /><figcaption>Fig. 1 — Routed top-level layout, pinned antenna-clean build (upper metal geometry; SRAM macro outlined)</figcaption></figure>
+        <figure><img src="./assets/images/riscv-soc-dma-waveform.png" alt="Simulation trace showing CPU instruction fetches continuing while the DMA engine waits on the UART" loading="lazy" /><figcaption>Fig. 2 — Simulation trace: CPU fetches continue while the DMA waits on UART readiness</figcaption></figure>
+        <figure><img src="./assets/images/riscv-soc-floorplan.png" alt="Floorplan comparison: original SRAM placement versus SRAM moved north" loading="lazy" /><figcaption>Fig. 3 — Floorplan iteration: SRAM macro moved north to relieve routing congestion</figcaption></figure>
       </div>
     </div>
     <div class="cs-section cs-stack">
@@ -499,9 +499,9 @@
     <div class="cs-section">
       <h3>Gallery</h3>
       <div class="gallery">
-        <figure><img src="./assets/images/uart-gds.png" alt="UART Controller GDSII layout in KLayout" loading="lazy" /><figcaption>Fig. 1 — GDSII layout (KLayout)</figcaption></figure>
-        <figure><img src="./assets/images/uart-waveform.png" alt="UART transmit waveform in GTKWave" loading="lazy" /><figcaption>Fig. 2 — TX waveform (GTKWave)</figcaption></figure>
-        <figure><img src="./assets/images/uart-timing-report.png" alt="Static timing analysis summary for the UART controller" loading="lazy" /><figcaption>Fig. 3 — STA summary</figcaption></figure>
+        <figure><img src="./assets/images/uart-tx-gds-klayout.png" alt="uart_tx GDSII layout opened in KLayout 0.30.7" loading="lazy" /><figcaption>Fig. 1 — uart_tx GDSII layout in KLayout</figcaption></figure>
+        <figure><img src="./assets/images/uart-tx-waveform.png" alt="VCD waveform of the UART testbench showing tx_data bytes 0xA5, 0xFF, 0x00, 0x55, 0x37 and the serial tx line" loading="lazy" /><figcaption>Fig. 2 — Testbench VCD: bytes 0xA5, 0xFF, 0x00, 0x55, 0x37 serialised on the TX line</figcaption></figure>
+        <figure><img src="./assets/images/uart-tx-tests-passed.png" alt="Terminal output: self-checking UART testbench, every byte sent equals byte received, ALL TESTS PASSED" loading="lazy" /><figcaption>Fig. 3 — Self-checking loopback testbench: all bytes received correctly</figcaption></figure>
       </div>
     </div>
     <div class="cs-section cs-stack">
@@ -539,8 +539,9 @@
     <div class="cs-section">
       <h3>Gallery</h3>
       <div class="gallery">
-        <figure><img src="./assets/images/radiomics-pipeline.png" alt="Radiomics pipeline architecture diagram" loading="lazy" /><figcaption>Fig. 1 — Pipeline architecture</figcaption></figure>
-        <figure><img src="./assets/images/radiomics-segmentation.png" alt="Segmentation overlay on a CT slice" loading="lazy" /><figcaption>Fig. 2 — Segmentation overlay</figcaption></figure>
+        <figure><img src="./assets/images/radiomics-pet-ct-fusion.jpg" alt="Axial CT slice with resampled PET uptake overlaid, Lung-PET-CT-Dx case" loading="lazy" /><figcaption>Fig. 1 — Resampled PET registered and overlaid on CT (axial slice)</figcaption></figure>
+        <figure><img src="./assets/images/radiomics-lung-mask-montage.jpg" alt="Montage of 16 axial CT slices with the automatic lung segmentation mask overlaid" loading="lazy" /><figcaption>Fig. 2 — Automatic lung segmentation mask across 16 axial slices</figcaption></figure>
+        <figure><img src="./assets/images/radiomics-tumor-roi.jpg" alt="Axial CT slice with the tumor bounding-box region of interest highlighted" loading="lazy" /><figcaption>Fig. 3 — Tumour bounding-box ROI on CT, input to segmentation and feature extraction</figcaption></figure>
       </div>
     </div>
     <div class="cs-section cs-stack">
@@ -585,9 +586,9 @@
     <div class="cs-section">
       <h3>Gallery</h3>
       <div class="gallery">
-        <figure><img src="./assets/images/fpga-timing-summary.png" alt="Vivado timing summary showing zero failing endpoints" loading="lazy" /><figcaption>Fig. 1 — Vivado timing summary</figcaption></figure>
-        <figure><img src="./assets/images/fpga-schematic.png" alt="Elaborated schematic of the FPGA design in Vivado" loading="lazy" /><figcaption>Fig. 2 — Elaborated schematic</figcaption></figure>
-        <figure><img src="./assets/images/fpga-basys3.jpg" alt="Design running on the Basys3 board" loading="lazy" /><figcaption>Fig. 3 — Running on Basys3</figcaption></figure>
+        <figure><img src="./assets/images/fpga-basys3-stopwatch.jpg" alt="Digilent Basys3 board running the stopwatch design, seven-segment display reading 03.00" loading="lazy" /><figcaption>Fig. 1 — Stopwatch running on the Basys3 board</figcaption></figure>
+        <figure><img src="./assets/images/fpga-stopwatch-timing-summary.png" alt="Vivado Design Timing Summary: WNS 2.472 ns, WHS 0.251 ns, zero failing endpoints, all constraints met" loading="lazy" /><figcaption>Fig. 2 — Vivado timing summary (stopwatch): WNS +2.472 ns, WHS +0.251 ns, 0 failing endpoints</figcaption></figure>
+        <figure><img src="./assets/images/fpga-ps2-waveform.png" alt="Vivado behavioural simulation of the PS/2 keyboard interface" loading="lazy" /><figcaption>Fig. 3 — Vivado simulation of the PS/2 interface decoding keyboard frames</figcaption></figure>
       </div>
     </div>
     <div class="cs-section cs-stack">
