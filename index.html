@@ -215,7 +215,7 @@
               <span class="card-num mono">03</span>
             </div>
             <h3 class="card-title">Multi-Cohort MRI/PET/CT Tumor Segmentation &amp; Radiomics Pipeline</h3>
-            <p class="card-summary">Engineered an end-to-end medical image processing and radiomics microservice pipeline integrating TotalSegmentator, MedSAM, nnU-Net, VISTA-3D, PyRadiomics, and ComBat harmonization across 6 clinical datasets (LIDC-IDRI, AutoPET, KiTS23, etc.).</p>
+            <p class="card-summary">Engineered an end-to-end medical image processing and radiomics microservice pipeline integrating TotalSegmentator, MedSAM, nnU-Net, VISTA-3D, PyRadiomics, and ComBat harmonization across 6 clinical datasets (LIDC-IDRI, AutoPET, KiTS23, Lung-PET-CT-Dx, and others).</p>
             <ul class="metrics" aria-label="Key metrics">
               <li class="metric">6 Clinical Cohorts</li>
               <li class="metric">Docker Microservices</li>
@@ -473,6 +473,7 @@
         <li><strong>Register map:</strong> software-visible registers for configuration, status and data.</li>
         <li><strong>TX path:</strong> 8-byte FIFO decouples the bus from the serial line rate.</li>
         <li><strong>CDC:</strong> asynchronous inputs pass through 2-flip-flop synchronizers to suppress metastability.</li>
+        <li><strong>Protocol &amp; errors:</strong> 8N1 framing with optional parity, write-1-to-clear (W1C) error flags and interrupt (IRQ) generation.</li>
       </ul>
     </div>
     <div class="cs-section">
@@ -491,6 +492,7 @@
           <tr><td>Setup violations</td><td class="mono">0</td></tr>
           <tr><td>Hold violations</td><td class="mono">0</td></tr>
           <tr><td>Standard cells</td><td class="mono">145</td></tr>
+          <tr><td>Core area</td><td class="mono">1565 µm²</td></tr>
           <tr><td>DRC / LVS</td><td class="mono">0 / 0 violations</td></tr>
         </tbody>
       </table>
@@ -516,7 +518,7 @@
       <div><dt>Datasets</dt><dd>6 clinical cohorts</dd></div>
       <div><dt>Modalities</dt><dd>MRI · PET · CT</dd></div>
       <div><dt>Deployment</dt><dd>Docker microservices</dd></div>
-      <div><dt>Compute</dt><dd>Remote GPU cluster</dd></div>
+      <div><dt>Compute</dt><dd>4-GPU Linux cluster</dd></div>
     </dl>
     <div class="cs-section">
       <h3>Overview</h3>
@@ -525,14 +527,14 @@
     <div class="cs-section">
       <h3>Pipeline Architecture</h3>
       <ol class="pipeline">
-        <li><span class="mono">01</span><strong>Ingest</strong><small>6 cohorts — LIDC-IDRI, AutoPET, KiTS23, …</small></li>
+        <li><span class="mono">01</span><strong>Ingest</strong><small>6 cohorts — LIDC-IDRI, AutoPET, KiTS23, Lung-PET-CT-Dx, …</small></li>
         <li><span class="mono">02</span><strong>Segment</strong><small>TotalSegmentator · MedSAM · nnU-Net · VISTA-3D</small></li>
         <li><span class="mono">03</span><strong>Extract</strong><small>PyRadiomics feature extraction</small></li>
         <li><span class="mono">04</span><strong>Harmonise</strong><small>ComBat batch-effect correction</small></li>
       </ol>
       <ul class="cs-list">
         <li><strong>Microservices:</strong> each model and stage runs in its own Docker container, isolating conflicting dependencies.</li>
-        <li><strong>Orchestration:</strong> jobs scheduled across remote GPU nodes on Linux.</li>
+        <li><strong>Orchestration:</strong> jobs run on a remote 4-GPU Linux cluster.</li>
         <li><strong>Harmonisation:</strong> ComBat removes site and scanner effects so features are comparable across cohorts.</li>
       </ul>
     </div>
@@ -555,7 +557,7 @@
     <dl class="kpi-strip">
       <div><dt>Target</dt><dd>Xilinx Basys3</dd></div>
       <div><dt>System clock</dt><dd>100 MHz</dd></div>
-      <div><dt>Timing</dt><dd>0 failing endpoints</dd></div>
+      <div><dt>Timing</dt><dd>WNS +2.472 ns · 0 failing</dd></div>
       <div><dt>Validation</dt><dd>On hardware</dd></div>
     </dl>
     <div class="cs-section">

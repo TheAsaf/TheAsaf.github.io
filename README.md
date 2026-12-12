@@ -16,24 +16,29 @@ TheAsaf.github.io/
 ├── script.js                   # Nav, filters, case-study modal, lightbox
 ├── .nojekyll                   # Tells GitHub Pages to serve files as-is
 ├── README.md
+├── resume/
+│   └── Asaf_Zini_Resume.tex    # Editable resume source
 ├── .github/
 │   └── workflows/
 │       └── deploy.yml          # Auto-deploys to GitHub Pages on every push to main
 └── assets/
-    ├── Asaf_Zini_Resume.pdf    # ← ADD THIS (resume download button)
+    ├── Asaf_Zini_Resume.pdf    # One-page resume (built from resume/)
     ├── og-image.png            # Link-preview image (1200×630), included
     └── images/                 # Real project screenshots (see section 2)
 ```
 
-## 1. Add your resume
+## 1. Resume
 
-Copy your resume to:
+`assets/Asaf_Zini_Resume.pdf` is built from `resume/Asaf_Zini_Resume.tex` (LaTeX, A4, one page). To edit and rebuild:
 
+```bash
+cd resume
+pdflatex -output-directory=../assets Asaf_Zini_Resume.tex
+pdflatex -output-directory=../assets Asaf_Zini_Resume.tex   # second pass for links
+rm ../assets/*.aux ../assets/*.log ../assets/*.out
 ```
-assets/Asaf_Zini_Resume.pdf
-```
 
-The file name is case-sensitive on GitHub Pages and must match exactly.
+Keep every number in sync with the case studies in `index.html`.
 
 ## 2. Project screenshots
 
@@ -89,6 +94,6 @@ python3 -m http.server 8000
 
 ## Things to edit
 
-- **LinkedIn URL:** search `linkedin.com/in/` in `index.html` (it appears 3 times, including the JSON-LD block) and set your real profile URL.
+- **LinkedIn URL:** `linkedin.com/in/asaf-zini` (confirmed from your CV). It appears 3 times in `index.html`.
 - **UART repo link:** search `data-config="uart-repo"` in `index.html` (2 places) and point it at the UART repository.
 - **Deep links:** `https://theasaf.github.io/#project-riscv` opens a case study directly. The IDs are `riscv`, `uart`, `radiomics` and `fpga`, which is handy for linking a specific project in a job application.
