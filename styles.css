@@ -261,6 +261,28 @@ code {
 .tags li { font-size: 0.8rem; color: var(--muted); }
 .card-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; padding-top: 1.1rem; border-top: 1px solid var(--hairline); }
 
+/* Card media (thumbnail plate) */
+.card-media {
+  position: relative; display: block; width: 100%;
+  aspect-ratio: 16 / 9; overflow: hidden;
+  margin: 0 0 1.25rem;
+  border-radius: 6px; border: 1px solid var(--hairline);
+  background: #0F1115; cursor: zoom-in;
+}
+.card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+.card-media-riscv img { object-position: 50% 45%; }
+.card-media-uart img { object-position: 50% 40%; background: #fff; }
+.card-media-radiomics img { object-position: 50% 55%; }
+.card-media-fpga img { object-position: 50% 55%; }
+.project-card:hover .card-media img, .card-media:focus-visible img { transform: scale(1.035); }
+.media-label {
+  position: absolute; left: 0.6rem; bottom: 0.6rem;
+  font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 0.22rem 0.5rem; border-radius: 3px;
+  background: rgba(255, 255, 255, 0.92); color: var(--ink);
+  border: 1px solid var(--hairline);
+}
+
 /* ---------- Experience ---------- */
 .experience-list { list-style: none; border-top: 1px solid var(--ink); }
 .exp-item { display: grid; grid-template-columns: 240px 1fr; gap: 2.5rem; padding: 2.25rem 0; border-bottom: 1px solid var(--hairline); }

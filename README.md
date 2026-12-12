@@ -46,7 +46,7 @@ These real images live in `assets/images/` and are referenced from the case-stud
 
 | Project | File | Source |
 |---|---|---|
-| RISC-V SoC | `riscv-soc-layout.png` | Routed top-level layout, pinned antenna-clean build (RISC-V-SoC-Sky130 repo) |
+| RISC-V SoC | `riscv-soc-layout.png` | li1–met5 render of the signoff GDS (`antenna-post-pass-2`, CI run 48514479645), rasterized with KLayout's Python API |
 | | `riscv-soc-dma-waveform.png` | CPU/DMA overlap trace (repo) |
 | | `riscv-soc-floorplan.png` | SRAM placement iteration (repo) |
 | UART IP | `uart-tx-gds-klayout.png` | KLayout screenshot of `uart_tx.gds` |
@@ -59,7 +59,7 @@ These real images live in `assets/images/` and are referenced from the case-stud
 | | `fpga-stopwatch-timing-summary.png` | Vivado timing summary (fpga-digital-design, lab 4) |
 | | `fpga-ps2-waveform.png` | PS/2 interface simulation (lab 5) |
 
-To swap an image, keep the file name or edit the matching `<figure>` in `index.html`.
+Card thumbnails (960 px wide) live in `assets/images/thumbs/`. To swap an image, keep the file name or edit the matching `<figure>` / `.card-media` in `index.html`.
 
 ## 3. Publish
 

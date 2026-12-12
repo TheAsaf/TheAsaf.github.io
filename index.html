@@ -98,7 +98,7 @@
             <span class="mono spec-pdk">sky130A</span>
           </div>
           <dl class="spec-list">
-            <div><dt>RISC-V SoC — LVS (Magic / Netgen)</dt><dd class="mono">Unique match · 17,306 devices</dd></div>
+            <div><dt>RISC-V SoC — LVS (Magic / Netgen)</dt><dd class="mono">Unique match · 17,389 devices</dd></div>
             <div><dt>RISC-V SoC — Antenna</dt><dd class="mono">0 violations</dd></div>
             <div><dt>RISC-V SoC — Extracted timing (25 / 10 MHz)</dt><dd class="mono">+14.76 ns setup · +0.14 ns hold</dd></div>
             <div><dt>UART IP — Worst negative slack</dt><dd class="mono">+78.59 ns @ 10 MHz</dd></div>
@@ -163,6 +163,10 @@
         <div class="project-grid">
           <!-- Project 1 -->
           <article class="project-card reveal" data-category="asic" data-project="riscv">
+            <button class="card-media card-media-riscv" type="button" data-open="riscv" aria-label="Open the riscv case study">
+              <img src="./assets/images/thumbs/riscv-soc-layout.jpg" alt="Multi-layer routed layout of the RISC-V SoC with the SRAM macro outlined" loading="lazy" decoding="async" width="960" height="540" />
+              <span class="media-label mono">Routed GDSII · li1–met5</span>
+            </button>
             <div class="card-top">
               <span class="card-kind">ASIC · System-on-Chip</span>
               <span class="card-num mono">01</span>
@@ -171,7 +175,7 @@
             <p class="card-summary">Upgraded an open-source RISC-V System-on-Chip integrating a PicoRV32 RV32I core, two-initiator AHB-Lite bus, DMA controller, 1KB SRAM macro (<code>sky130_sram_1kbyte_1rw1r_32x256_8</code>), and UART through full RTL-to-GDS physical design.</p>
             <ul class="metrics" aria-label="Key metrics">
               <li class="metric">Sky130nm PDK</li>
-              <li class="metric">LVS: 17,306 Devices Matched</li>
+              <li class="metric">LVS: 17,389 Devices Matched</li>
               <li class="metric">0 Antenna Violations</li>
               <li class="metric">78/78 Coverage Bins</li>
               <li class="metric">Full RTL-to-GDSII</li>
@@ -187,6 +191,10 @@
 
           <!-- Project 2 -->
           <article class="project-card reveal" data-category="asic" data-project="uart">
+            <button class="card-media card-media-uart" type="button" data-open="uart" aria-label="Open the uart case study">
+              <img src="./assets/images/thumbs/uart-tx-gds-klayout.jpg" alt="uart_tx GDSII layout in KLayout" loading="lazy" decoding="async" width="960" height="540" />
+              <span class="media-label mono">GDSII · KLayout</span>
+            </button>
             <div class="card-top">
               <span class="card-kind">ASIC · Reusable IP</span>
               <span class="card-num mono">02</span>
@@ -210,6 +218,10 @@
 
           <!-- Project 3 -->
           <article class="project-card reveal" data-category="ai" data-project="radiomics">
+            <button class="card-media card-media-radiomics" type="button" data-open="radiomics" aria-label="Open the radiomics case study">
+              <img src="./assets/images/thumbs/radiomics-pet-ct-fusion.jpg" alt="PET uptake overlaid on an axial CT slice" loading="lazy" decoding="async" width="960" height="540" />
+              <span class="media-label mono">PET / CT fusion</span>
+            </button>
             <div class="card-top">
               <span class="card-kind">AI · Compute Infrastructure</span>
               <span class="card-num mono">03</span>
@@ -232,6 +244,10 @@
 
           <!-- Project 4 -->
           <article class="project-card reveal" data-category="fpga" data-project="fpga">
+            <button class="card-media card-media-fpga" type="button" data-open="fpga" aria-label="Open the fpga case study">
+              <img src="./assets/images/thumbs/fpga-basys3-stopwatch.jpg" alt="Stopwatch running on a Digilent Basys3 FPGA board" loading="lazy" decoding="async" width="960" height="540" />
+              <span class="media-label mono">Hardware · Basys3</span>
+            </button>
             <div class="card-top">
               <span class="card-kind">FPGA · RTL Design</span>
               <span class="card-num mono">04</span>
@@ -365,13 +381,13 @@
   <template id="tpl-riscv">
     <dl class="kpi-strip">
       <div><dt>Process</dt><dd>Sky130nm</dd></div>
-      <div><dt>LVS (Netgen)</dt><dd>17,306 devices</dd></div>
+      <div><dt>LVS (Netgen)</dt><dd>17,389 devices</dd></div>
       <div><dt>Antenna</dt><dd>0 violations</dd></div>
       <div><dt>Setup / hold</dt><dd>+14.76 / +0.14 ns</dd></div>
     </dl>
     <div class="cs-section">
       <h3>Overview</h3>
-      <p>Starting from an open-source PicoRV32 (RV32I) System-on-Chip, I extended the design with a two-initiator AHB-Lite fabric, a DMA engine, an on-chip SRAM hard macro and an independently clocked UART, then took the complete SoC through the open-source RTL-to-GDSII flow on the SkyWater 130nm PDK. Netgen reports a unique <code>soc_top</code> LVS match across 17,306 devices and 17,208 nets, with zero antenna violations and positive extracted setup and hold slack.</p>
+      <p>Starting from an open-source PicoRV32 (RV32I) System-on-Chip, I extended the design with a two-initiator AHB-Lite fabric, a DMA engine, an on-chip SRAM hard macro and an independently clocked UART, then took the complete SoC through the open-source RTL-to-GDSII flow on the SkyWater 130nm PDK. Netgen reports a unique <code>soc_top</code> LVS match across 17,389 devices and 17,208 nets, with zero antenna violations and positive extracted setup and hold slack.</p>
     </div>
     <div class="cs-section">
       <h3>Architecture</h3>
@@ -409,7 +425,7 @@
       <table class="data-table">
         <thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead>
         <tbody>
-          <tr><td>LVS (Magic / Netgen), <code>soc_top</code></td><td class="mono">Unique match · 17,306 devices · 17,208 nets</td></tr>
+          <tr><td>LVS (Magic / Netgen), <code>soc_top</code></td><td class="mono">Unique match · 17,389 devices · 17,208 nets</td></tr>
           <tr><td>Antenna</td><td class="mono">0 violations</td></tr>
           <tr><td>Extracted timing, 25 / 10 MHz, TT</td><td class="mono">+14.7606 ns setup · +0.1398 ns hold</td></tr>
           <tr><td>Detailed-router markers</td><td class="mono">5,261 → 0</td></tr>
@@ -431,7 +447,7 @@
     <div class="cs-section">
       <h3>Gallery</h3>
       <div class="gallery">
-        <figure><img src="./assets/images/riscv-soc-layout.png" alt="Top-level routed layout of the Sky130 RISC-V SoC showing upper metal routing around the 1KB SRAM macro" loading="lazy" /><figcaption>Fig. 1 — Routed top-level layout, pinned antenna-clean build (upper metal geometry; SRAM macro outlined)</figcaption></figure>
+        <figure><img src="./assets/images/riscv-soc-layout.png" alt="Multi-layer render of the routed Sky130 RISC-V SoC GDS: li1 through met5 over the standard-cell core, with the 1KB SRAM macro outlined" loading="lazy" /><figcaption>Fig. 1 — Signoff GDS (antenna-post-pass-2) rendered li1–met5: standard-cell core, routing and SRAM macro</figcaption></figure>
         <figure><img src="./assets/images/riscv-soc-dma-waveform.png" alt="Simulation trace showing CPU instruction fetches continuing while the DMA engine waits on the UART" loading="lazy" /><figcaption>Fig. 2 — Simulation trace: CPU fetches continue while the DMA waits on UART readiness</figcaption></figure>
         <figure><img src="./assets/images/riscv-soc-floorplan.png" alt="Floorplan comparison: original SRAM placement versus SRAM moved north" loading="lazy" /><figcaption>Fig. 3 — Floorplan iteration: SRAM macro moved north to relieve routing congestion</figcaption></figure>
       </div>
