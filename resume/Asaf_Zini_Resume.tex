@@ -5,12 +5,18 @@
 %         (real text, no tables or images holding text, Unicode map).
 %-------------------------------------------------------------
 \documentclass[a4paper,11pt]{article}
+% ---------- spacing knobs (tuned so the page fills exactly one A4 page) ----------
+\providecommand{\LINESPREAD}{1.04}
+\providecommand{\SECBEFORE}{9pt}
+\providecommand{\SECAFTER}{6pt}
+\providecommand{\BULSEP}{2pt}
+\providecommand{\ENTRYSEP}{3pt}
 
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{textcomp}
 \usepackage{lmodern}
-\usepackage[a4paper,top=0.6in,bottom=0.5in,left=0.5in,right=0.5in]{geometry}
+\usepackage[a4paper,top=0.55in,bottom=0.55in,left=0.5in,right=0.5in]{geometry}
 \usepackage{titlesec}
 \usepackage{xcolor}
 \usepackage{enumitem}
@@ -18,6 +24,7 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{fancyhdr}
 \input{glyphtounicode}
+\linespread{\LINESPREAD}
 \pdfgentounicode=1
 
 \hypersetup{
@@ -42,7 +49,8 @@
 \newcommand{\lnk}[2]{\href{#1}{\color{linkblue}#2}}
 
 % Section headings with a rule underneath
-\titleformat{\section}{\vspace{-6pt}\raggedright\large\bfseries}{}{0em}{}[\color{black}\titlerule\vspace{-5pt}]
+\titleformat{\section}{\raggedright\large\bfseries}{}{0em}{}[\color{black}\titlerule]
+\titlespacing*{\section}{0pt}{\SECBEFORE}{\SECAFTER}
 
 % ---------- entry macros (never name a macro \b) ----------
 \newcommand{\entry}[4]{%
@@ -62,8 +70,8 @@
 
 \newcommand{\entriesstart}{\begin{itemize}[leftmargin=0.1in, label={}]}
 \newcommand{\entriesend}{\end{itemize}}
-\newcommand{\bulstart}{\begin{itemize}[leftmargin=0.22in, label={\textendash}, itemsep=0pt, topsep=1pt]}
-\newcommand{\bulend}{\end{itemize}\vspace{-3pt}}
+\newcommand{\bulstart}{\begin{itemize}[leftmargin=0.22in, label={\textendash}, itemsep=\BULSEP, topsep=2pt]}
+\newcommand{\bulend}{\end{itemize}\vspace{\ENTRYSEP}}
 
 %-------------------------------------------------------------
 \begin{document}
@@ -90,10 +98,11 @@
   \entry{Tel Aviv University}{Tel Aviv, Israel}
         {B.Sc. Electrical Engineering \& B.Sc. Physics (Dual Degree), GPA 87}{2022 -- 2027}
   \item[] \small Key Courses: VLSI Design, Digital Logic (95), Solid-State Physics, Quantum Mechanics, Microwave Engineering
-  \vspace{-4pt}
+  \vspace{1pt}
   \entry{Ma'agan Michael High School}{Israel}
         {Bagrut, Summa Cum Laude: Mathematics, Physics, CS \& Software Engineering, English}{2019}
 \entriesend
+\vspace{5pt}
 
 %---------- PROJECTS ----------
 \section{Projects}
@@ -103,18 +112,17 @@
            \lnk{https://github.com/TheAsaf/RISC-V-SoC-Sky130}{github.com/TheAsaf/RISC-V-SoC-Sky130} $|$
            \lnk{https://theasaf.github.io/\#project-riscv}{Case study}}{2026}
   \bulstart
-    \bul{Extended an open-source PicoRV32 RV32I SoC with a two-initiator AHB-Lite bus, a DMA engine, a 1KB SRAM macro (sky130\_sram\_1kbyte\_1rw1r\_32x256\_8) and a UART in its own clock domain.}
-    \bul{DMA saves 4,788 CPU cycles on a contended 256-byte copy. Hit 78/78 functional coverage bins over 64 seeds.}
-    \bul{Closed routing and timing at 25~MHz system / 10~MHz UART: +14.76~ns setup, +0.14~ns hold (extracted).}
-    \bul{Unique LVS match (17,389 devices, 17,208 nets), 0 antenna violations, 0 assembly DRC markers.}
+    \bul{Integrated a PicoRV32 RV32I core with a two-initiator AHB-Lite interconnect, a memory-mapped DMA controller that offloads memory and UART transfers from the CPU, and a 1KB foundry SRAM macro.}
+    \bul{Built an asynchronous CDC bridge with Gray-pointer FIFOs that moves UART traffic into its own 10~MHz clock domain, separate from the 25~MHz system clock.}
+    \bul{Took the SoC from RTL to GDSII through floorplanning, macro placement, clock tree synthesis and routing. Closed signoff with a unique LVS match (17,389 devices), 0 antenna violations and positive setup and hold slack.}
   \bulend
 
   \project{\textbf{Register-Mapped UART Controller IP, ASIC Flow} $|$
            \lnk{https://theasaf.github.io/\#project-uart}{Case study} $|$
            \textit{Verilog, OpenLane, OpenROAD}}{2026}
   \bulstart
-    \bul{Designed a configurable UART with TX/RX paths, an 8-byte TX FIFO, 2-FF CDC synchronizers, parity, W1C error flags and IRQ output.}
-    \bul{Took it from RTL to GDSII on Sky130 (145 cells, 1565 $\mu$m\textsuperscript{2} core). Closed timing at 10~MHz with WNS +78.59~ns and 0 setup, hold, DRC or LVS violations.}
+    \bul{Designed a configurable UART transceiver in Verilog with separate TX and RX datapaths, an 8-byte TX FIFO, 2-flip-flop CDC synchronizers, programmable parity, W1C status and error flags, and IRQ generation.}
+    \bul{Took the block through synthesis, place and route, and DRC, LVS and timing closure on SkyWater 130nm, meeting a 10~MHz clock with WNS +78.59~ns.}
   \bulend
 
   \project{\textbf{FPGA PS/2 Interface \& Digital Stopwatch} $|$
@@ -143,10 +151,9 @@
     \textbf{Software, Compute \& AI:} Python, C/C++, Bash, Linux, Git, Docker, PyTorch, remote GPU clusters
   }}
 \end{itemize}
-\vspace{-8pt}
 
 %---------- EXPERIENCE ----------
-\vspace{2pt}\section{Experience}
+\section{Experience}
 \entriesstart
   \entry{MGAR Group}{Caesarea, Israel}{Hardware Operations Engineer Coordinator}{2022 -- 2023}
   \bulstart
