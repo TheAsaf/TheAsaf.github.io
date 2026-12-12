@@ -219,8 +219,8 @@
           <!-- Project 3 -->
           <article class="project-card reveal" data-category="ai" data-project="radiomics">
             <button class="card-media card-media-radiomics" type="button" data-open="radiomics" aria-label="Open the radiomics case study">
-              <img src="./assets/images/thumbs/radiomics-pet-ct-fusion.jpg" alt="PET uptake overlaid on an axial CT slice" loading="lazy" decoding="async" width="960" height="540" />
-              <span class="media-label mono">PET / CT fusion</span>
+              <img src="./assets/images/thumbs/radiomics-autopet-3d.jpg" alt="3D surface render of a lung tumour from a public AutoPET PET/CT case: ground-truth tumour in yellow, LesionLocator prediction in cyan, lung mask semi-transparent" loading="lazy" decoding="async" width="960" height="540" />
+              <span class="media-label mono">3D Volumetric Segmentation · PET/CT</span>
             </button>
             <div class="card-top">
               <span class="card-kind">AI · Compute Infrastructure</span>
@@ -557,9 +557,10 @@
     <div class="cs-section">
       <h3>Gallery</h3>
       <div class="gallery">
-        <figure><img src="./assets/images/radiomics-pet-ct-fusion.jpg" alt="Axial CT slice with resampled PET uptake overlaid, Lung-PET-CT-Dx case" loading="lazy" /><figcaption>Fig. 1 — Resampled PET registered and overlaid on CT (axial slice)</figcaption></figure>
-        <figure><img src="./assets/images/radiomics-lung-mask-montage.jpg" alt="Montage of 16 axial CT slices with the automatic lung segmentation mask overlaid" loading="lazy" /><figcaption>Fig. 2 — Automatic lung segmentation mask across 16 axial slices</figcaption></figure>
-        <figure><img src="./assets/images/radiomics-tumor-roi.jpg" alt="Axial CT slice with the tumor bounding-box region of interest highlighted" loading="lazy" /><figcaption>Fig. 3 — Tumour bounding-box ROI on CT, input to segmentation and feature extraction</figcaption></figure>
+        <figure class="figure-wide"><img src="./assets/images/radiomics-autopet-3d.png" alt="AutoPET case PETCT_04a4e1c874: CT coronal projection, PET coronal MIP, and 3D surface renders of the ground-truth tumour, the LesionLocator tumour prediction and the lung mask" loading="lazy" /><figcaption>Fig. 1 — Public AutoPET case PETCT_04a4e1c874: CT coronal projection, PET MIP (SUV), and 3D surfaces of the ground-truth tumour (yellow), LesionLocator foundation-model prediction (cyan) and lung mask (green)</figcaption></figure>
+        <figure><img src="./assets/images/radiomics-pet-ct-fusion.jpg" alt="Axial CT slice with resampled PET uptake overlaid, Lung-PET-CT-Dx case" loading="lazy" /><figcaption>Fig. 2 — Resampled PET registered and overlaid on CT (axial slice)</figcaption></figure>
+        <figure><img src="./assets/images/radiomics-lung-mask-montage.jpg" alt="Montage of 16 axial CT slices with the automatic lung segmentation mask overlaid" loading="lazy" /><figcaption>Fig. 3 — Automatic lung segmentation mask across 16 axial slices</figcaption></figure>
+        <figure><img src="./assets/images/radiomics-tumor-roi.jpg" alt="Axial CT slice with the tumor bounding-box region of interest highlighted" loading="lazy" /><figcaption>Fig. 4 — Tumour bounding-box ROI on CT, input to segmentation and feature extraction</figcaption></figure>
       </div>
     </div>
     <div class="cs-section cs-stack">
